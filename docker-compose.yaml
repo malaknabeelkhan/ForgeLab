@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  research_engine:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    env_file:
+      - .env
+    # Restart policy ensures high availability (Gap 2 SLA requirement)
+    restart: always
+    # Run the main agents loop
+    command: python -m src.main --agents 3 --interval 120
+
+  dashboard:
+    build: .
+    volumes:
+      - ./data:/app/data
+    env_file:
+      - .env
+    ports:
+      - "8501:8501"
+    restart: always
+    command: streamlit run src/dashboard.py

@@ -1,0 +1,21 @@
+# Biomedical Hypothesis Generator — Ultimate Edition
+# All values here are overridden by environment variables when set.
+
+groq:
+  model: "llama-3.3-70b-versatile"   # llama-3.3-70b-versatile | mixtral-8x7b-32768 | gemma2-9b-it
+  temperature: 0.3
+  calls_per_minute: 25               # Groq free tier: 30/min — leave headroom
+  max_concurrent_calls: 1            # Enforce sequential execution for free tiers
+
+general_agent:
+  poll_interval_seconds: 300
+  cure_confidence_threshold: 0.35
+  cure_confidence_use_llm: true
+  max_agents_cap: null               # null = unlimited
+  tiered_aggregation_threshold: 12
+  tiered_aggregation_group_size: 10
+
+notifications:
+  # POST CURE_FINDING events to these URLs (e.g. Slack incoming webhooks)
+  cure_finding_webhook_urls: []
+  # Example: ["https://hooks.slack.com/services/XXX/YYY/ZZZ"]

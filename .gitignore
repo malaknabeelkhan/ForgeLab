@@ -1,0 +1,19 @@
+# API Keys & Secrets
+.env
+*.env
+secret_key.txt
+
+# Local Data Bases and Caches
+*.json
+!requirements.json
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Heavy Run Logs and Reports
+*.log
+agent_system.log
+*.html
+forgelab_report_latest.html
+*.md
+!README.md
